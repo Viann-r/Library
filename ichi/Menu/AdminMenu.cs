@@ -176,42 +176,49 @@ namespace ichi.Menu
                 return number;
             throw new ArgumentException("Please enter a number.");
         }
-        public string BestPurchases()
+        public void BestPurchases()
         {
             var users = _userService.GetAllUsers();
             List<User> topusers = new List<User>();
-            int max = 0;
-            bool isMax = false;
-            bool maxStop = false;
-            for (int i = 0; i < users.Count; i++)
+            //int max = 0;
+            //bool isMax = false;
+            //bool maxStop = false;
+            for (int i = 0; i < users.Count;)
             {
                 if (topusers.Count == 3)
                 {
                     break;
                 }
-                for (int j = i + 1; j < users.Count; j++)
+                for (int j = 0; j < users.Count; j++)
                 {
-                    if (users[i].Spent > users[j].Spent)
+                    if (users[i] == users[j])
                     {
-                        max = users[i].Spent;
-                        isMax = true;
+                        continue;
+                    }
+                    else if (users[i].Spent > users[j].Spent && j != users.Count - 1)
+                    {
+                        continue;
+                    }
+                    else if (users[i].Spent > users[j].Spent)
+                    {
+                        topusers.Add(users[i]);
+                        users.Remove(users[i]);
                     }
                     else
                     {
+                        i++;
                         break;
                     }
-                    if (isMax && j == 10)
-                    {
-                        users.Remove(users[i]);
-                        topusers.Add(users[i]);
-                        maxStop = true;
-                    }
                 }
-    ;
-                
+                ;
             }
-;
-            return $"The best purchases are: {topusers[0].Name}, {topusers[1].Name}, {topusers[2].Name}";
+            ;
+            Console.WriteLine("Best purchases:");
+            foreach (var user in topusers)
+            {
+                Console.WriteLine(user.Name);
+            }
+            //return $"The best purchases are: {topusers[0].Name}, {topusers[1].Name}, {topusers[2].Name}";
         }
     }
 }
