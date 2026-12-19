@@ -2,5 +2,6 @@
   <Project Path="ado.net/ado.net.csproj" Id="ceb25342-68b3-4ea8-9a28-9600d90528c9" />
   <Project Path="EF/EF.csproj" Id="234c6da8-51ea-41a6-9498-2b935270eb9d" />
   <Project Path="EFni/EFni.csproj" Id="6e4c3431-4e5a-4c53-a556-e80c4336eefe" />
+  <Project Path="EFsan/EFsan.csproj" Id="1b2f53e5-def4-4269-9be2-e083fa97a10c" />
   <Project Path="ichi/ichi.csproj" />
 </Solution>
